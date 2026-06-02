@@ -1,0 +1,442 @@
+[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0001_10a27bf7/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0001_10a27bf7/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0001_15c4300c/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0001_15c4300c/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0002_016222d1/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0002_016222d1/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0002_2ea9af5b/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0002_2ea9af5b/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0003_1fa0bb65/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0003_1fa0bb65/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0003_5766eae8/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0003_5766eae8/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0004_1984bf99/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0004_1984bf99/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0004_3be90927/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0004_3be90927/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0005_3d1dad0f/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0005_3d1dad0f/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0008_42be8643/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0008_42be8643/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0009_02511c2f/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0009_02511c2f/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0010_0ecbf39f/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0010_0ecbf39f/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0011_0c2d00ed/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0011_0c2d00ed/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0012_0323d770/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0012_0323d770/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0014_0de48e2c/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0014_0de48e2c/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0015_179e1b84/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0015_179e1b84/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0m[38;2;000;128;000m[MultiRecordFileReader][DEBUG]: Opened file 'data/hot3d/P0016_0ca96b7b/recording.vrs' and assigned to reader #0[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 214-1/camera-rgb activated[0m
+[0m[38;2;255;165;000m[VrsDataProvider][WARNING]: Unsupported TimeSync mode: APP, ignoring.[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Timecode stream found: 285-2[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: Fail to activate streamId 286-1[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-1/camera-slam-left activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1201-2/camera-slam-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-1/imu-right activated[0m
+[0m[38;2;000;000;255m[VrsDataProvider][INFO]: streamId 1202-2/imu-left activated[0m
+[0m[38;2;255;165;000m[MpsDataPathsProvider][WARNING]: Hand tracking folder (data/hot3d/P0016_0ca96b7b/mps/hand_tracking) does not exist in MPS root folder, not loading wrist and palm poses.[0m
+[0mNo MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0001_10a27bf7/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0001_10a27bf7/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0001_15c4300c/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0001_15c4300c/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0002_016222d1/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0002_016222d1/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0002_2ea9af5b/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0002_2ea9af5b/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0003_1fa0bb65/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0003_1fa0bb65/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0003_5766eae8/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0003_5766eae8/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0004_1984bf99/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0004_1984bf99/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0004_3be90927/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0004_3be90927/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0005_3d1dad0f/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0005_3d1dad0f/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0008_42be8643/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0008_42be8643/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0009_02511c2f/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0009_02511c2f/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0010_0ecbf39f/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0010_0ecbf39f/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0011_0c2d00ed/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0011_0c2d00ed/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0012_0323d770/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0012_0323d770/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0014_0de48e2c/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0014_0de48e2c/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0015_179e1b84/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0015_179e1b84/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 
+No MANO hand model provided, skipping MANO hand data provider
+MPS Data Paths
+MPS SLAM Data Paths
+--closedLoopTrajectory: 
+--openLoopTrajectory: 
+--semidensePoints: 
+--semidenseObservations: 
+--onlineCalibration: data/hot3d/P0016_0ca96b7b/mps/slam/online_calibration.jsonl
+--summary: data/hot3d/P0016_0ca96b7b/mps/slam/summary.json
+MPS Eyegaze Data Paths
+--generalEyegaze: 
+--personalizedEyegaze: 
+--summary: 
+MPS Hand Tracking Data Paths
+--wristAndPalmPoses: 
+--summary: 

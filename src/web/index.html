@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HOT3D Hand-Pose Overlay</title>
+    <!--
+      Live hand-skeleton overlay for the HOT3D hand-tracking pipeline.
+
+      The pose worker (or its Python WebSocket bridge) binds ws://0.0.0.0:8765 and pushes one
+      {keypoints, handedness, confidence, ts, ...} JSON message PER HAND per frame. This page
+      connects as a client and draws every active hand's 21-keypoint skeleton on the <canvas>
+      (Right = cyan, Left = orange). All wiring lives in ./app.js, which imports the shared
+      contract values from ./constants.js. No external CDN dependencies.
+    -->
+    <style>
+      :root {
+        /* Root font size scales every rem-based UI element below; bumped from the
+           16px browser default so the overlay's labels and values read larger. */
+        font-size: 26px;
+        --background-color: #0d1117;
+        --panel-color: #161b22;
+        --border-color: #30363d;
+        --text-color: #e6edf3;
+        --muted-text-color: #8b949e;
+        --accent-color: #58a6ff;
+        --status-good-color: #3fb950;
+        --status-bad-color: #f85149;
+        --status-pending-color: #d29922;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+
+      body {
+        background-color: var(--background-color);
+        color: var(--text-color);
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 24px clamp(16px, 4vw, 48px);
+      }
+
+      header {
+        text-align: center;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      header p {
+        margin: 4px 0 0;
+        font-size: 0.85rem;
+        color: var(--muted-text-color);
+      }
+
+      /* Status bar: connection, FPS, latency, handedness, confidence, gesture, dynamic,
+         single-hand interaction, and the prominent two-hand interaction tile. */
+      #status-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        width: 100%;
+        max-width: 1280px;
+      }
+
+      .status-tile {
+        flex: 1 1 150px;
+        background-color: var(--panel-color);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 14px 20px;
+        min-width: 150px;
+      }
+
+      .status-tile .label {
+        display: block;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted-text-color);
+      }
+
+      .status-tile .value {
+        display: block;
+        margin-top: 2px;
+        font-size: 1rem;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+
+      /* Connection-state colouring is driven by a data attribute set from app.js. */
+      #connection-tile[data-connection-state="connected"] .value {
+        color: var(--status-good-color);
+      }
+      #connection-tile[data-connection-state="connecting"] .value,
+      #connection-tile[data-connection-state="reconnecting"] .value {
+        color: var(--status-pending-color);
+      }
+      #connection-tile[data-connection-state="disconnected"] .value,
+      #connection-tile[data-connection-state="error"] .value {
+        color: var(--status-bad-color);
+      }
+
+      /* Prominent two-hand interaction tile: wider and visually distinct from the rest. */
+      #two-hand-tile {
+        flex: 1 1 320px;
+        min-width: 280px;
+        border-color: var(--accent-color);
+        background-color: rgba(88, 166, 255, 0.08);
+      }
+
+      #two-hand-tile .value {
+        font-size: 1.25rem;
+        color: var(--accent-color);
+      }
+
+      /* The canvas is the dominant element: it fills the viewport width and keeps the FRAME aspect
+         ratio. Its internal pixel buffer is set to the capture frame size (width/height attrs,
+         updated from app.js); width:100% + height:auto scale that buffer uniformly to the page
+         width, so it keeps the frame's aspect ratio with no distortion. A subtle grid backdrop
+         frames the frame space. */
+      #overlay-canvas {
+        background-color: #010409;
+        background-image: linear-gradient(rgba(88, 166, 255, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(88, 166, 255, 0.06) 1px, transparent 1px);
+        background-size: 32px 32px;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        width: 100%;
+        max-width: 1280px;
+        height: auto;
+        display: block;
+      }
+
+      footer {
+        font-size: 0.82rem;
+        color: var(--muted-text-color);
+      }
+
+      footer code {
+        color: var(--accent-color);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>HOT3D Hand-Pose Overlay</h1>
+      <p>Live 21-keypoint left + right hand skeletons streamed over WebSocket</p>
+    </header>
+
+    <section id="status-bar" aria-label="Pipeline status">
+      <div class="status-tile" id="connection-tile" data-connection-state="connecting">
+        <span class="label">Connection</span>
+        <span class="value" id="connection-value">Connecting…</span>
+      </div>
+      <div class="status-tile">
+        <span class="label">Render FPS</span>
+        <span class="value" id="fps-value">—</span>
+      </div>
+      <div class="status-tile">
+        <span class="label">Latency</span>
+        <span class="value" id="latency-value">—</span>
+      </div>
+      <div class="status-tile">
+        <span class="label">Handedness</span>
+        <span class="value" id="handedness-value">—</span>
+      </div>
+      <div class="status-tile">
+        <span class="label">Confidence</span>
+        <span class="value" id="confidence-value">—</span>
+      </div>
+      <div class="status-tile">
+        <span class="label">Gesture</span>
+        <span class="value" id="gesture-value">—</span>
+      </div>
+      <div class="status-tile">
+        <span class="label">Dynamic</span>
+        <span class="value" id="dynamic-value">—</span>
+      </div>
+      <div class="status-tile">
+        <span class="label">Interaction</span>
+        <span class="value" id="interaction-value">—</span>
+      </div>
+      <div class="status-tile" id="two-hand-tile">
+        <span class="label">Two-Hand</span>
+        <span class="value" id="two-hand-value">—</span>
+      </div>
+    </section>
+
+    <!--
+      Internal pixel buffer defaults to the capture frame size (640x480 = 4:3). app.js resizes the
+      buffer to the real frame size reported in messages so frame px map 1:1 to canvas px; CSS
+      scales the buffer to fill the viewport width while preserving the frame aspect ratio.
+    -->
+    <canvas id="overlay-canvas" width="640" height="480"></canvas>
+
+    <footer>
+      Connecting to <code id="endpoint-label">ws://localhost:8765</code>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

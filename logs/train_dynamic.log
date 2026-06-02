@@ -1,0 +1,89 @@
+================ TRAIN dynamic_gru  Sat May 30 18:54:40 PDT 2026 ================
+2026-05-30 18:54:43,861 INFO src.cuda_memory: VRAM cap on cuda: free=10.77 GiB total=11.94 GiB -> per-process cap=76.7% of total (9.15 GiB usable)
+2026-05-30 18:54:43,935 INFO src.train_dynamic_gesture: no Jester keypoints at --jester-dir; bootstrapping on SyntheticDynamicGestureDataset (num_synthetic=24000)
+2026-05-30 18:54:44,922 INFO src.cuda_memory: selected safe batch_size=128
+2026-05-30 18:54:45,026 INFO src.train_dynamic_gesture: training dynamic_gru device=cuda epochs=25 batch_size=128 lr=0.001 weight_decay=0.0001 amp=True seq_len=16 num_workers=4
+2026-05-30 18:54:45,026 INFO src.train_dynamic_gesture: train samples=24000 val samples=2400
+2026-05-30 18:54:46,107 INFO src.train_dynamic_gesture: epoch 1/25 | train_loss=0.43922 | val_top1=0.9196
+2026-05-30 18:54:46,116 INFO src.train_dynamic_gesture: saved best checkpoint -> checkpoints/dynamic_gru/model.pt (val_top1=0.9196)
+2026-05-30 18:54:46,930 INFO src.train_dynamic_gesture: epoch 2/25 | train_loss=0.13768 | val_top1=0.9996
+2026-05-30 18:54:46,937 INFO src.train_dynamic_gesture: saved best checkpoint -> checkpoints/dynamic_gru/model.pt (val_top1=0.9996)
+2026-05-30 18:54:47,850 INFO src.train_dynamic_gesture: epoch 3/25 | train_loss=0.00827 | val_top1=1.0000
+2026-05-30 18:54:47,855 INFO src.train_dynamic_gesture: saved best checkpoint -> checkpoints/dynamic_gru/model.pt (val_top1=1.0000)
+2026-05-30 18:54:48,643 INFO src.train_dynamic_gesture: epoch 4/25 | train_loss=0.00200 | val_top1=0.9996
+2026-05-30 18:54:49,433 INFO src.train_dynamic_gesture: epoch 5/25 | train_loss=0.00116 | val_top1=1.0000
+2026-05-30 18:54:50,275 INFO src.train_dynamic_gesture: epoch 6/25 | train_loss=0.00091 | val_top1=1.0000
+2026-05-30 18:54:51,102 INFO src.train_dynamic_gesture: epoch 7/25 | train_loss=0.00058 | val_top1=1.0000
+2026-05-30 18:54:51,888 INFO src.train_dynamic_gesture: epoch 8/25 | train_loss=0.00129 | val_top1=1.0000
+2026-05-30 18:54:52,699 INFO src.train_dynamic_gesture: epoch 9/25 | train_loss=0.15110 | val_top1=0.9983
+2026-05-30 18:54:53,723 INFO src.train_dynamic_gesture: epoch 10/25 | train_loss=0.00273 | val_top1=1.0000
+2026-05-30 18:54:54,607 INFO src.train_dynamic_gesture: epoch 11/25 | train_loss=0.00170 | val_top1=1.0000
+2026-05-30 18:54:55,404 INFO src.train_dynamic_gesture: epoch 12/25 | train_loss=0.00096 | val_top1=1.0000
+2026-05-30 18:54:56,224 INFO src.train_dynamic_gesture: epoch 13/25 | train_loss=0.00072 | val_top1=1.0000
+2026-05-30 18:54:57,162 INFO src.train_dynamic_gesture: epoch 14/25 | train_loss=0.00052 | val_top1=1.0000
+2026-05-30 18:54:58,072 INFO src.train_dynamic_gesture: epoch 15/25 | train_loss=0.00024 | val_top1=0.9996
+2026-05-30 18:54:59,034 INFO src.train_dynamic_gesture: epoch 16/25 | train_loss=0.00020 | val_top1=1.0000
+2026-05-30 18:54:59,952 INFO src.train_dynamic_gesture: epoch 17/25 | train_loss=0.00011 | val_top1=1.0000
+2026-05-30 18:55:00,851 INFO src.train_dynamic_gesture: epoch 18/25 | train_loss=0.03646 | val_top1=0.8733
+2026-05-30 18:55:01,647 INFO src.train_dynamic_gesture: epoch 19/25 | train_loss=0.02636 | val_top1=1.0000
+2026-05-30 18:55:02,536 INFO src.train_dynamic_gesture: epoch 20/25 | train_loss=0.00108 | val_top1=1.0000
+2026-05-30 18:55:03,397 INFO src.train_dynamic_gesture: epoch 21/25 | train_loss=0.00029 | val_top1=1.0000
+2026-05-30 18:55:04,229 INFO src.train_dynamic_gesture: epoch 22/25 | train_loss=0.00026 | val_top1=1.0000
+2026-05-30 18:55:05,063 INFO src.train_dynamic_gesture: epoch 23/25 | train_loss=0.00015 | val_top1=1.0000
+2026-05-30 18:55:05,905 INFO src.train_dynamic_gesture: epoch 24/25 | train_loss=0.00011 | val_top1=1.0000
+2026-05-30 18:55:06,924 INFO src.train_dynamic_gesture: epoch 25/25 | train_loss=0.00057 | val_top1=1.0000
+2026-05-30 18:55:06,990 INFO src.train_dynamic_gesture: wrote dynamic-gesture confusion report -> logs/dynamic_gru_confusion.json
+---- train dynamic_gru exit: 0 ----
+================ EXPORT dynamic_gru ================
+  warnings.warn(
+2026-05-30 18:55:08,699 INFO __main__: wrote dynamic-gesture ONNX graph: checkpoints/dynamic_gru/model.onnx
+2026-05-30 18:55:08,709 INFO __main__: dynamic ONNX parity: max abs diff 3.338e-06 (atol 1.000e-03)
+2026-05-30 18:55:08,709 INFO __main__: dynamic-gesture export + parity OK (max abs diff 3.338e-06)
+================ TRAIN dynamic_transformer  Sat May 30 18:55:09 PDT 2026 ================
+2026-05-30 18:55:10,900 INFO src.cuda_memory: VRAM cap on cuda: free=10.77 GiB total=11.94 GiB -> per-process cap=76.7% of total (9.15 GiB usable)
+  warnings.warn(
+2026-05-30 18:55:10,987 INFO src.train_dynamic_gesture: no Jester keypoints at --jester-dir; bootstrapping on SyntheticDynamicGestureDataset (num_synthetic=24000)
+2026-05-30 18:55:12,044 INFO src.cuda_memory: selected safe batch_size=128
+2026-05-30 18:55:12,152 INFO src.train_dynamic_gesture: training dynamic_transformer device=cuda epochs=25 batch_size=128 lr=0.001 weight_decay=0.0001 amp=True seq_len=16 num_workers=4
+2026-05-30 18:55:12,152 INFO src.train_dynamic_gesture: train samples=24000 val samples=2400
+2026-05-30 18:55:14,044 INFO src.train_dynamic_gesture: epoch 1/25 | train_loss=0.96219 | val_top1=0.8750
+2026-05-30 18:55:14,064 INFO src.train_dynamic_gesture: saved best checkpoint -> checkpoints/dynamic_transformer/model.pt (val_top1=0.8750)
+2026-05-30 18:55:15,667 INFO src.train_dynamic_gesture: epoch 2/25 | train_loss=0.36566 | val_top1=0.9950
+2026-05-30 18:55:15,684 INFO src.train_dynamic_gesture: saved best checkpoint -> checkpoints/dynamic_transformer/model.pt (val_top1=0.9950)
+2026-05-30 18:55:17,108 INFO src.train_dynamic_gesture: epoch 3/25 | train_loss=0.04960 | val_top1=0.9967
+2026-05-30 18:55:17,123 INFO src.train_dynamic_gesture: saved best checkpoint -> checkpoints/dynamic_transformer/model.pt (val_top1=0.9967)
+2026-05-30 18:55:18,643 INFO src.train_dynamic_gesture: epoch 4/25 | train_loss=0.00543 | val_top1=1.0000
+2026-05-30 18:55:18,662 INFO src.train_dynamic_gesture: saved best checkpoint -> checkpoints/dynamic_transformer/model.pt (val_top1=1.0000)
+2026-05-30 18:55:20,252 INFO src.train_dynamic_gesture: epoch 5/25 | train_loss=0.00166 | val_top1=1.0000
+2026-05-30 18:55:21,865 INFO src.train_dynamic_gesture: epoch 6/25 | train_loss=0.00249 | val_top1=0.9996
+2026-05-30 18:55:23,269 INFO src.train_dynamic_gesture: epoch 7/25 | train_loss=0.07261 | val_top1=1.0000
+2026-05-30 18:55:24,776 INFO src.train_dynamic_gesture: epoch 8/25 | train_loss=0.01298 | val_top1=1.0000
+2026-05-30 18:55:26,178 INFO src.train_dynamic_gesture: epoch 9/25 | train_loss=0.00229 | val_top1=1.0000
+2026-05-30 18:55:27,644 INFO src.train_dynamic_gesture: epoch 10/25 | train_loss=0.00583 | val_top1=1.0000
+2026-05-30 18:55:29,031 INFO src.train_dynamic_gesture: epoch 11/25 | train_loss=0.00139 | val_top1=1.0000
+2026-05-30 18:55:30,460 INFO src.train_dynamic_gesture: epoch 12/25 | train_loss=0.00049 | val_top1=1.0000
+2026-05-30 18:55:31,855 INFO src.train_dynamic_gesture: epoch 13/25 | train_loss=0.14094 | val_top1=0.8621
+2026-05-30 18:55:33,443 INFO src.train_dynamic_gesture: epoch 14/25 | train_loss=0.02719 | val_top1=1.0000
+2026-05-30 18:55:34,780 INFO src.train_dynamic_gesture: epoch 15/25 | train_loss=0.00332 | val_top1=1.0000
+2026-05-30 18:55:36,155 INFO src.train_dynamic_gesture: epoch 16/25 | train_loss=0.00601 | val_top1=1.0000
+2026-05-30 18:55:37,571 INFO src.train_dynamic_gesture: epoch 17/25 | train_loss=0.00656 | val_top1=1.0000
+2026-05-30 18:55:39,042 INFO src.train_dynamic_gesture: epoch 18/25 | train_loss=0.00661 | val_top1=1.0000
+2026-05-30 18:55:40,480 INFO src.train_dynamic_gesture: epoch 19/25 | train_loss=0.00577 | val_top1=1.0000
+2026-05-30 18:55:41,851 INFO src.train_dynamic_gesture: epoch 20/25 | train_loss=0.00349 | val_top1=1.0000
+2026-05-30 18:55:43,180 INFO src.train_dynamic_gesture: epoch 21/25 | train_loss=0.00110 | val_top1=1.0000
+2026-05-30 18:55:44,499 INFO src.train_dynamic_gesture: epoch 22/25 | train_loss=0.00179 | val_top1=1.0000
+2026-05-30 18:55:45,893 INFO src.train_dynamic_gesture: epoch 23/25 | train_loss=0.01379 | val_top1=1.0000
+2026-05-30 18:55:47,231 INFO src.train_dynamic_gesture: epoch 24/25 | train_loss=0.00125 | val_top1=1.0000
+2026-05-30 18:55:48,628 INFO src.train_dynamic_gesture: epoch 25/25 | train_loss=0.00060 | val_top1=0.9996
+2026-05-30 18:55:48,691 INFO src.train_dynamic_gesture: wrote dynamic-gesture confusion report -> logs/dynamic_transformer_confusion.json
+---- train dynamic_transformer exit: 0 ----
+================ EXPORT dynamic_transformer ================
+  torch.onnx.export(
+2026-05-30 18:55:50,410 INFO __main__: wrote dynamic-gesture ONNX graph: checkpoints/dynamic_transformer/model.onnx
+2026-05-30 18:55:50,448 INFO __main__: dynamic ONNX parity: max abs diff 5.245e-06 (atol 1.000e-03)
+2026-05-30 18:55:50,450 INFO __main__: dynamic-gesture export + parity OK (max abs diff 5.245e-06)
+================ DYNAMIC TRAINING DONE  Sat May 30 18:55:50 PDT 2026 ================
+checkpoints/dynamic_gru/model.pt
+checkpoints/dynamic_gru/model.onnx
+checkpoints/dynamic_transformer/model.pt
+checkpoints/dynamic_transformer/model.onnx

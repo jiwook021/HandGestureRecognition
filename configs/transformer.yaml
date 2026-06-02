@@ -1,0 +1,36 @@
+# Transformer (temporal) hand-pose estimator training config.
+# Per-frame CNN encoder -> temporal Transformer over a 150-frame clip -> [B, T, 21, D].
+model: transformer
+
+# Model dims.
+coord_dim: 2
+in_channels: 3
+crop_size: 128
+backbone: mobilenet_lite
+feat_dim: 256
+
+# Temporal stack.
+seq_len: 150            # T; ONNX export marks this axis dynamic
+d_model: 256
+nhead: 8
+depth: 4
+ffn_dim: 1024
+dropout: 0.1
+causal_mask: true       # additive upper-triangular mask: train matches streaming inference
+
+# Training. batch_size 16: VRAM-safe (peak <1GB of the 9.15GB cap; auto-finder halves on OOM).
+batch_size: 16
+lr: 0.0003
+epochs: 60
+seed: 42
+amp: true
+num_workers: 2
+device: cuda
+
+# Dataset (HOT3D v4.0.0, Aria RGB 214-1 subset). Participant-wise split.
+data_root: data/hot3d
+camera_stream: "214-1"
+max_sequences: null
+
+# Checkpoints + ONNX export.
+checkpoint_dir: checkpoints/transformer
