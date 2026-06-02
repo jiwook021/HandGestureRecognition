@@ -1,0 +1,115 @@
+================ POSE TRAIN (real hands, mobilenet_v3)  Sat May 30 15:38:13 PDT 2026 ================
+2026-05-30 15:38:17,382 INFO src.cuda_memory: VRAM cap on cuda: free=10.77 GiB total=11.94 GiB -> per-process cap=76.7% of total (9.15 GiB usable)
+2026-05-30 15:38:23,079 INFO src.cuda_memory: selected safe batch_size=64
+  warnings.warn(
+2026-05-30 15:38:23,215 INFO src.train: training model=cnn temporal=False device=cuda epochs=40 batch_size=64 lr=0.0005 amp=True seq_len=n/a num_workers=8 pin_memory=True
+2026-05-30 15:38:23,215 INFO src.train: train samples=129816 val samples=12792
+2026-05-30 15:38:23,215 INFO src.train: lr_schedule=cosine weight_decay=0.0001 warmup_epochs=3 augment=True
+2026-05-30 15:39:13,001 INFO src.train: epoch 1/40 | lr=5e-06 | train_loss=0.45590 | val_loss=0.36963 | PCK@0.05=0.0578 | MPJPE=0.19451
+2026-05-30 15:39:13,046 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.36963)
+2026-05-30 15:40:01,762 INFO src.train: epoch 2/40 | lr=0.00017 | train_loss=0.25797 | val_loss=0.21124 | PCK@0.05=0.3192 | MPJPE=0.08351
+2026-05-30 15:40:01,801 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.21124)
+2026-05-30 15:40:51,093 INFO src.train: epoch 3/40 | lr=0.000335 | train_loss=0.20952 | val_loss=0.17540 | PCK@0.05=0.5165 | MPJPE=0.06281
+2026-05-30 15:40:51,134 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.17540)
+2026-05-30 15:41:43,079 INFO src.train: epoch 4/40 | lr=0.0005 | train_loss=0.19197 | val_loss=0.16512 | PCK@0.05=0.5716 | MPJPE=0.05748
+2026-05-30 15:41:43,118 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.16512)
+2026-05-30 15:42:34,536 INFO src.train: epoch 5/40 | lr=0.000499099 | train_loss=0.17675 | val_loss=0.15393 | PCK@0.05=0.6404 | MPJPE=0.05212
+2026-05-30 15:42:34,575 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.15393)
+2026-05-30 15:43:26,186 INFO src.train: epoch 6/40 | lr=0.000496404 | train_loss=0.16636 | val_loss=0.14535 | PCK@0.05=0.6858 | MPJPE=0.04774
+2026-05-30 15:43:26,228 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.14535)
+2026-05-30 15:44:21,759 INFO src.train: epoch 7/40 | lr=0.000491933 | train_loss=0.15855 | val_loss=0.14218 | PCK@0.05=0.7049 | MPJPE=0.04615
+2026-05-30 15:44:21,799 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.14218)
+2026-05-30 15:45:22,005 INFO src.train: epoch 8/40 | lr=0.000485719 | train_loss=0.15259 | val_loss=0.13886 | PCK@0.05=0.7167 | MPJPE=0.04503
+2026-05-30 15:45:22,043 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.13886)
+2026-05-30 15:46:17,001 INFO src.train: epoch 9/40 | lr=0.000477807 | train_loss=0.14719 | val_loss=0.13202 | PCK@0.05=0.7471 | MPJPE=0.04176
+2026-05-30 15:46:17,045 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.13202)
+2026-05-30 15:47:10,568 INFO src.train: epoch 10/40 | lr=0.000468254 | train_loss=0.14287 | val_loss=0.13374 | PCK@0.05=0.7396 | MPJPE=0.04247
+2026-05-30 15:48:04,534 INFO src.train: epoch 11/40 | lr=0.000457127 | train_loss=0.13881 | val_loss=0.13146 | PCK@0.05=0.7605 | MPJPE=0.04120
+2026-05-30 15:48:04,574 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.13146)
+2026-05-30 15:48:57,255 INFO src.train: epoch 12/40 | lr=0.000444509 | train_loss=0.13534 | val_loss=0.12453 | PCK@0.05=0.7787 | MPJPE=0.03844
+2026-05-30 15:48:57,292 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.12453)
+2026-05-30 15:49:52,809 INFO src.train: epoch 13/40 | lr=0.000430489 | train_loss=0.13180 | val_loss=0.12573 | PCK@0.05=0.7775 | MPJPE=0.03897
+2026-05-30 15:50:47,673 INFO src.train: epoch 14/40 | lr=0.000415169 | train_loss=0.12900 | val_loss=0.12392 | PCK@0.05=0.7811 | MPJPE=0.03827
+2026-05-30 15:50:47,716 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.12392)
+2026-05-30 15:51:45,881 INFO src.train: epoch 15/40 | lr=0.000398658 | train_loss=0.12586 | val_loss=0.12274 | PCK@0.05=0.7909 | MPJPE=0.03749
+2026-05-30 15:51:45,919 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.12274)
+2026-05-30 15:52:44,545 INFO src.train: epoch 16/40 | lr=0.000381077 | train_loss=0.12313 | val_loss=0.11957 | PCK@0.05=0.7961 | MPJPE=0.03654
+2026-05-30 15:52:44,598 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.11957)
+2026-05-30 15:53:47,883 INFO src.train: epoch 17/40 | lr=0.000362551 | train_loss=0.12046 | val_loss=0.11950 | PCK@0.05=0.7994 | MPJPE=0.03644
+2026-05-30 15:53:47,930 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.11950)
+2026-05-30 15:54:44,590 INFO src.train: epoch 18/40 | lr=0.000343214 | train_loss=0.11788 | val_loss=0.11544 | PCK@0.05=0.8109 | MPJPE=0.03483
+2026-05-30 15:54:44,641 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.11544)
+2026-05-30 15:55:49,608 INFO src.train: epoch 19/40 | lr=0.000323206 | train_loss=0.11547 | val_loss=0.11609 | PCK@0.05=0.8102 | MPJPE=0.03508
+2026-05-30 15:56:49,165 INFO src.train: epoch 20/40 | lr=0.00030267 | train_loss=0.11321 | val_loss=0.11430 | PCK@0.05=0.8148 | MPJPE=0.03441
+2026-05-30 15:56:49,215 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.11430)
+2026-05-30 15:57:49,131 INFO src.train: epoch 21/40 | lr=0.000281754 | train_loss=0.11080 | val_loss=0.11307 | PCK@0.05=0.8191 | MPJPE=0.03393
+2026-05-30 15:57:49,173 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.11307)
+2026-05-30 15:58:50,801 INFO src.train: epoch 22/40 | lr=0.00026061 | train_loss=0.10864 | val_loss=0.11159 | PCK@0.05=0.8234 | MPJPE=0.03340
+2026-05-30 15:58:50,842 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.11159)
+2026-05-30 15:59:51,226 INFO src.train: epoch 23/40 | lr=0.00023939 | train_loss=0.10654 | val_loss=0.11260 | PCK@0.05=0.8214 | MPJPE=0.03379
+2026-05-30 16:00:52,441 INFO src.train: epoch 24/40 | lr=0.000218246 | train_loss=0.10434 | val_loss=0.10974 | PCK@0.05=0.8267 | MPJPE=0.03275
+2026-05-30 16:00:52,478 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.10974)
+2026-05-30 16:01:54,060 INFO src.train: epoch 25/40 | lr=0.00019733 | train_loss=0.10248 | val_loss=0.10885 | PCK@0.05=0.8309 | MPJPE=0.03236
+2026-05-30 16:01:54,096 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.10885)
+2026-05-30 16:02:53,745 INFO src.train: epoch 26/40 | lr=0.000176794 | train_loss=0.10058 | val_loss=0.10820 | PCK@0.05=0.8317 | MPJPE=0.03221
+2026-05-30 16:02:53,799 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.10820)
+2026-05-30 16:03:54,594 INFO src.train: epoch 27/40 | lr=0.000156786 | train_loss=0.09882 | val_loss=0.10784 | PCK@0.05=0.8326 | MPJPE=0.03205
+2026-05-30 16:03:54,632 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.10784)
+2026-05-30 16:04:54,799 INFO src.train: epoch 28/40 | lr=0.000137449 | train_loss=0.09704 | val_loss=0.10681 | PCK@0.05=0.8342 | MPJPE=0.03175
+2026-05-30 16:04:54,838 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.10681)
+2026-05-30 16:05:55,178 INFO src.train: epoch 29/40 | lr=0.000118923 | train_loss=0.09542 | val_loss=0.10757 | PCK@0.05=0.8335 | MPJPE=0.03197
+2026-05-30 16:06:51,147 INFO src.train: epoch 30/40 | lr=0.000101342 | train_loss=0.09395 | val_loss=0.10671 | PCK@0.05=0.8362 | MPJPE=0.03166
+2026-05-30 16:06:51,189 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.10671)
+2026-05-30 16:07:48,407 INFO src.train: epoch 31/40 | lr=8.48313e-05 | train_loss=0.09264 | val_loss=0.10571 | PCK@0.05=0.8377 | MPJPE=0.03136
+2026-05-30 16:07:48,443 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.10571)
+2026-05-30 16:08:43,926 INFO src.train: epoch 32/40 | lr=6.9511e-05 | train_loss=0.09127 | val_loss=0.10523 | PCK@0.05=0.8376 | MPJPE=0.03121
+2026-05-30 16:08:43,965 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.10523)
+2026-05-30 16:09:38,136 INFO src.train: epoch 33/40 | lr=5.54911e-05 | train_loss=0.09026 | val_loss=0.10488 | PCK@0.05=0.8384 | MPJPE=0.03110
+2026-05-30 16:09:38,177 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.10488)
+2026-05-30 16:10:32,711 INFO src.train: epoch 34/40 | lr=4.28726e-05 | train_loss=0.08925 | val_loss=0.10472 | PCK@0.05=0.8388 | MPJPE=0.03105
+2026-05-30 16:10:32,746 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.10472)
+2026-05-30 16:11:30,894 INFO src.train: epoch 35/40 | lr=3.17465e-05 | train_loss=0.08850 | val_loss=0.10429 | PCK@0.05=0.8403 | MPJPE=0.03087
+2026-05-30 16:11:30,930 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.10429)
+2026-05-30 16:12:27,216 INFO src.train: epoch 36/40 | lr=2.21929e-05 | train_loss=0.08777 | val_loss=0.10409 | PCK@0.05=0.8406 | MPJPE=0.03081
+2026-05-30 16:12:27,254 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.10409)
+2026-05-30 16:13:25,144 INFO src.train: epoch 37/40 | lr=1.42806e-05 | train_loss=0.08725 | val_loss=0.10396 | PCK@0.05=0.8402 | MPJPE=0.03079
+2026-05-30 16:13:25,182 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.10396)
+2026-05-30 16:14:17,650 INFO src.train: epoch 38/40 | lr=8.06676e-06 | train_loss=0.08683 | val_loss=0.10377 | PCK@0.05=0.8407 | MPJPE=0.03073
+2026-05-30 16:14:17,687 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.10377)
+2026-05-30 16:15:15,439 INFO src.train: epoch 39/40 | lr=3.59602e-06 | train_loss=0.08653 | val_loss=0.10377 | PCK@0.05=0.8407 | MPJPE=0.03073
+2026-05-30 16:16:15,880 INFO src.train: epoch 40/40 | lr=9.00628e-07 | train_loss=0.08632 | val_loss=0.10372 | PCK@0.05=0.8407 | MPJPE=0.03072
+2026-05-30 16:16:15,918 INFO src.train: saved best checkpoint -> checkpoints_rh/cnn/model.pt (val_loss=0.10372)
+---- pose train exit: 0 ----
+================ POSE EXPORT  Sat May 30 16:16:17 PDT 2026 ================
+/home/jiwook/codebase/HandGestureRecognition/src/export_onnx.py:190: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter will be the default. To switch now, set dynamo=True in torch.onnx.export. This new exporter supports features like exporting LLMs with DynamicCache. We encourage you to try it and share feedback to help improve the experience. Learn more about the new export logic: https://pytorch.org/docs/stable/onnx_dynamo.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html.
+  torch.onnx.export(
+2026-05-30 16:16:19,656 INFO __main__: wrote ONNX graph: checkpoints_rh/cnn/model.onnx
+2026-05-30 16:16:19,709 INFO __main__: ONNX parity: max abs diff 3.576e-07 (atol 1.000e-03)
+2026-05-30 16:16:19,711 INFO __main__: export + parity OK (max abs diff 3.576e-07)
+================ GESTURE TRAIN (HaGRID, mobilenet_v3)  Sat May 30 16:16:20 PDT 2026 ================
+2026-05-30 16:16:22,298 INFO src.cuda_memory: VRAM cap on cuda: free=10.77 GiB total=11.94 GiB -> per-process cap=76.7% of total (9.15 GiB usable)
+2026-05-30 16:16:34,387 INFO src.data.hagrid_dataset: no annotation file for class 'no_gesture'; skipping
+2026-05-30 16:16:34,387 INFO src.data.hagrid_dataset: HagridGestureDataset[train]: 460458 samples
+2026-05-30 16:16:38,529 INFO src.data.hagrid_dataset: no annotation file for class 'no_gesture'; skipping
+2026-05-30 16:16:38,529 INFO src.data.hagrid_dataset: HagridGestureDataset[val]: 48865 samples
+2026-05-30 16:16:42,527 INFO src.cuda_memory: selected safe batch_size=64
+2026-05-30 16:16:43,150 INFO src.train_gesture: training gesture_cnn device=cuda epochs=5 batch_size=64 lr=0.001 weight_decay=0.0001 amp=True backbone=mobilenet_v3_large num_workers=4
+2026-05-30 16:16:43,150 INFO src.train_gesture: train samples=460458 val samples=48865
+2026-05-30 16:20:36,540 INFO src.train_gesture: epoch 1/5 | train_loss=0.36945 | val_top1=0.8966
+2026-05-30 16:20:36,591 INFO src.train_gesture: saved best checkpoint -> checkpoints/gesture_cnn/model.pt (val_top1=0.8966)
+2026-05-30 16:24:09,023 INFO src.train_gesture: epoch 2/5 | train_loss=0.31719 | val_top1=0.9001
+2026-05-30 16:24:09,067 INFO src.train_gesture: saved best checkpoint -> checkpoints/gesture_cnn/model.pt (val_top1=0.9001)
+2026-05-30 16:27:38,269 INFO src.train_gesture: epoch 3/5 | train_loss=0.30713 | val_top1=0.8992
+2026-05-30 16:31:17,581 INFO src.train_gesture: epoch 4/5 | train_loss=0.29739 | val_top1=0.9017
+2026-05-30 16:31:17,624 INFO src.train_gesture: saved best checkpoint -> checkpoints/gesture_cnn/model.pt (val_top1=0.9017)
+2026-05-30 16:34:39,334 INFO src.train_gesture: epoch 5/5 | train_loss=0.29122 | val_top1=0.9020
+2026-05-30 16:34:39,372 INFO src.train_gesture: saved best checkpoint -> checkpoints/gesture_cnn/model.pt (val_top1=0.9020)
+2026-05-30 16:34:50,639 INFO src.train_gesture: wrote gesture confusion report -> logs/gesture_confusion.json
+---- gesture train exit: 0 ----
+================ GESTURE EXPORT  Sat May 30 16:34:53 PDT 2026 ================
+/home/jiwook/codebase/HandGestureRecognition/src/export_onnx.py:309: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter will be the default. To switch now, set dynamo=True in torch.onnx.export. This new exporter supports features like exporting LLMs with DynamicCache. We encourage you to try it and share feedback to help improve the experience. Learn more about the new export logic: https://pytorch.org/docs/stable/onnx_dynamo.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html.
+  torch.onnx.export(
+2026-05-30 16:34:56,704 INFO __main__: wrote gesture ONNX graph: checkpoints/gesture_cnn/model.onnx
+2026-05-30 16:34:56,781 INFO __main__: gesture ONNX parity: max abs diff 3.815e-06 (atol 1.000e-03)
+2026-05-30 16:34:56,782 INFO __main__: gesture export + parity OK (max abs diff 3.815e-06)
+================ PHASE5 TRAINING DONE  Sat May 30 16:34:57 PDT 2026 ================

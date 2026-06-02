@@ -1,0 +1,26 @@
+# CNN (single-frame) hand-pose estimator training config.
+model: cnn
+
+# Model dims (consumed by ModelConfig; 21 keypoints is fixed by the contract).
+coord_dim: 2            # 2D keypoints by default; set 3 for 3D regression
+in_channels: 3
+crop_size: 128          # square hand crop S x S (matches contracts.CROP_SIZE)
+backbone: mobilenet_lite
+feat_dim: 256
+
+# Training.
+batch_size: 64
+lr: 0.001
+epochs: 80
+seed: 42
+amp: true
+num_workers: 8
+device: cuda
+
+# Dataset (HOT3D v4.0.0, Aria RGB 214-1 subset). Participant-wise split.
+data_root: data/hot3d
+camera_stream: "214-1"
+max_sequences: null     # null = use all available sequences
+
+# Checkpoints + ONNX export.
+checkpoint_dir: checkpoints/cnn

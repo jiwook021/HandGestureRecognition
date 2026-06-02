@@ -1,0 +1,40 @@
+{
+  "env": {
+    "CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Edit",
+      "MultiEdit",
+      "Read",
+      "Write",
+      "Bash(*)",
+      "Read(//usr/include/spdlog/**)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:packages.ubuntu.com)",
+      "WebFetch(domain:launchpad.net)"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~)",
+      "Bash(rm -rf .git)",
+      "Bash(mkfs *)",
+      "Bash(dd if=* of=/dev/*)",
+      "Bash(reboot *)",
+      "Bash(shutdown *)",
+      "Bash(init 0)",
+      "Bash(init 6)",
+      "Bash(systemctl mask *)",
+      "Bash(git push --force origin main)",
+      "Bash(git push -f origin main)",
+      "Bash(git push --force origin master)",
+      "Bash(git push -f origin master)"
+    ],
+    "additionalDirectories": [
+      "/home/jiwook/codebase/HandGestureRecognition"
+    ]
+  }
+  
+}

@@ -1,0 +1,137 @@
+{
+  "classes": [
+    "none",
+    "two_hand_zoom_in",
+    "two_hand_zoom_out",
+    "two_hand_rotate_cw",
+    "two_hand_rotate_ccw",
+    "two_hand_pan"
+  ],
+  "learned": {
+    "accuracy": 0.8761095612477808,
+    "macro_f1": 0.1929842004536704,
+    "per_class_accuracy": [
+      0.8994833562226147,
+      0.4030612244897959,
+      0.15315315315315314,
+      0.0,
+      0.06172839506172839,
+      0.0
+    ],
+    "confusion": [
+      [
+        27508,
+        1410,
+        1209,
+        359,
+        96,
+        0
+      ],
+      [
+        104,
+        79,
+        5,
+        8,
+        0,
+        0
+      ],
+      [
+        187,
+        1,
+        34,
+        0,
+        0,
+        0
+      ],
+      [
+        238,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        208,
+        15,
+        2,
+        3,
+        15,
+        0
+      ],
+      [
+        57,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "geometric": {
+    "accuracy": 0.6269972102460056,
+    "macro_f1": 0.23995069326015503,
+    "per_class_accuracy": [
+      0.6163756458047217,
+      0.9948979591836735,
+      0.9954954954954955,
+      0.9256198347107438,
+      0.9588477366255144,
+      0.9322033898305084
+    ],
+    "confusion": [
+      [
+        18850,
+        2971,
+        3213,
+        2324,
+        2421,
+        803
+      ],
+      [
+        1,
+        195,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        221,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        9,
+        224,
+        1,
+        0
+      ],
+      [
+        0,
+        9,
+        1,
+        0,
+        233,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        1,
+        55
+      ]
+    ]
+  },
+  "n_windows": 31544,
+  "winner": "geometric",
+  "note": "winner compares MACRO-F1 (not accuracy) on the held-out participant split \u2014 the data is ~98% 'none' so accuracy is dominated by the negative class. Caveat: two_hand_label is produced by the same rule-based controller, so the geometric baseline is upper-bounded by construction; treat it as a strong reference, not ground truth."
+}

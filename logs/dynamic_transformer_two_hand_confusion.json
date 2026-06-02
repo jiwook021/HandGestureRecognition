@@ -1,0 +1,68 @@
+{
+  "classes": [
+    "none",
+    "two_hand_zoom_in",
+    "two_hand_zoom_out",
+    "two_hand_rotate_cw",
+    "two_hand_rotate_ccw",
+    "two_hand_pan"
+  ],
+  "confusion_matrix": [
+    [
+      2308,
+      163,
+      199,
+      107,
+      106,
+      3
+    ],
+    [
+      75,
+      78,
+      0,
+      0,
+      43,
+      0
+    ],
+    [
+      128,
+      2,
+      84,
+      8,
+      0,
+      0
+    ],
+    [
+      158,
+      5,
+      2,
+      77,
+      0,
+      0
+    ],
+    [
+      154,
+      0,
+      1,
+      1,
+      87,
+      0
+    ],
+    [
+      55,
+      0,
+      0,
+      0,
+      4,
+      0
+    ]
+  ],
+  "per_class_accuracy": {
+    "none": 0.7997227997227997,
+    "two_hand_zoom_in": 0.3979591836734694,
+    "two_hand_zoom_out": 0.3783783783783784,
+    "two_hand_rotate_cw": 0.3181818181818182,
+    "two_hand_rotate_ccw": 0.35802469135802467,
+    "two_hand_pan": 0.0
+  }
+}

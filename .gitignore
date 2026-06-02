@@ -1,0 +1,17 @@
+data/*
+graphify-out/*
+models/*
+validation/*
+third_party/*
+.pytest*
+.mypy_cache/*
+checkpoints/
+checkpoints_rh/
+pyproject.toml/
+tests/_pycache_/
+tests/brnchmark/_pycache_/
+_pycache_
+.ruff_cache/
+*cache*
+
+

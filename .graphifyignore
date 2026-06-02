@@ -1,0 +1,18 @@
+# graphify scope: source, tests, configs, validation only.
+# data/ is 46GB/240k files, third_party/ is a vendored dep tree —
+# excluding them keeps the knowledge graph focused on this project's code.
+data/
+third_party/
+models/
+checkpoints/
+checkpoints_rh/
+logs/
+
+# graphify's own generated output — never re-ingest it (would pollute the graph
+# with its own wiki/vault notes on every --update). Keep graphify-out/memory/ ingestable.
+graphify-out/obsidian/
+graphify-out/wiki/
+graphify-out/cache/
+graphify-out/*.json
+graphify-out/*.html
+graphify-out/*.md
