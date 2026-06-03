@@ -25,6 +25,7 @@ from src.localize.hand_localizer import (
     LEFT_HAND_LABEL,
     RIGHT_HAND_LABEL,
     TIMESTAMP_STRUCT_FORMAT,
+    _landmarks_to_crop_relative,
     _resolve_hands_filter,
     _select_crops_from_detection,
     decode_crop_message,
@@ -100,6 +101,37 @@ def test_landmarks_to_bbox_rejects_nonpositive_dims() -> None:
     """Non-positive image dimensions raise ``ValueError``."""
     with pytest.raises(ValueError, match="image dims"):
         landmarks_to_bbox([(0.5, 0.5)], 0, IMAGE_HEIGHT)
+
+
+def test_landmarks_to_crop_relative_maps_box_corners_and_center() -> None:
+    """Full-frame landmarks map to crop-relative [0,1] via the crop box: corners 0/1, center 0.5."""
+    left, top, right, bottom = SAMPLE_CROP_BOX
+    # Full-frame NORMALIZED landmarks at the crop box's top-left, center, and bottom-right.
+    normalized = [
+        (left / IMAGE_WIDTH, top / IMAGE_HEIGHT),
+        ((left + right) / 2 / IMAGE_WIDTH, (top + bottom) / 2 / IMAGE_HEIGHT),
+        (right / IMAGE_WIDTH, bottom / IMAGE_HEIGHT),
+    ]
+    flat = _landmarks_to_crop_relative(normalized, SAMPLE_CROP_BOX, IMAGE_WIDTH, IMAGE_HEIGHT)
+
+    assert len(flat) == 2 * len(normalized)
+    assert flat[0] == pytest.approx(0.0)  # top-left x
+    assert flat[1] == pytest.approx(0.0)  # top-left y
+    assert flat[2] == pytest.approx(0.5)  # center x
+    assert flat[3] == pytest.approx(0.5)  # center y
+    assert flat[4] == pytest.approx(1.0)  # bottom-right x
+    assert flat[5] == pytest.approx(1.0)  # bottom-right y
+
+
+def test_landmarks_to_crop_relative_round_trips_to_full_frame() -> None:
+    """crop-relative -> full-frame pixel via the crop box recovers the original landmark pixel."""
+    left, top, right, bottom = SAMPLE_CROP_BOX
+    normalized = [(0.3, 0.4), (0.55, 0.6)]
+    flat = _landmarks_to_crop_relative(normalized, SAMPLE_CROP_BOX, IMAGE_WIDTH, IMAGE_HEIGHT)
+    for index, (full_x, full_y) in enumerate(normalized):
+        crop_x, crop_y = flat[2 * index], flat[2 * index + 1]
+        assert left + crop_x * (right - left) == pytest.approx(full_x * IMAGE_WIDTH)
+        assert top + crop_y * (bottom - top) == pytest.approx(full_y * IMAGE_HEIGHT)
 
 
 def test_crop_message_round_trip_exact() -> None:
@@ -237,10 +269,10 @@ def _select(wanted_label: str | None) -> list[tuple[str, float]]:
     crops = _select_crops_from_detection(
         _two_hand_detection(), frame_bgr, wanted_label, CROP_SIZE_PX
     )
-    for crop_bgr, _label, _conf, _box in crops:
+    for crop_bgr, _label, _conf, _box, _landmarks in crops:
         assert crop_bgr.shape == (CROP_SIZE_PX, CROP_SIZE_PX, 3)
         assert crop_bgr.dtype == np.uint8
-    return [(label, conf) for _crop, label, conf, _box in crops]
+    return [(label, conf) for _crop, label, conf, _box, _lm in crops]
 
 
 def test_locate_hands_filter_both_returns_two_real_labels() -> None:
@@ -305,10 +337,10 @@ def test_locate_hands_end_to_end_filters() -> None:
     landmarker = _FakeLandmarker()
 
     both = locate_hands(frame_bgr, landmarker, hands=HANDS_BOTH, crop_size=CROP_SIZE_PX)
-    assert {label for _crop, label, _conf, _box in both} == {LEFT_HAND_LABEL, RIGHT_HAND_LABEL}
+    assert {label for _crop, label, _conf, _box, _lm in both} == {LEFT_HAND_LABEL, RIGHT_HAND_LABEL}
 
     right = locate_hands(frame_bgr, landmarker, hands=HANDS_RIGHT, crop_size=CROP_SIZE_PX)
-    assert [label for _crop, label, _conf, _box in right] == [RIGHT_HAND_LABEL]
+    assert [label for _crop, label, _conf, _box, _lm in right] == [RIGHT_HAND_LABEL]
 
     left = locate_hands(frame_bgr, landmarker, hands=HANDS_LEFT, crop_size=CROP_SIZE_PX)
-    assert [label for _crop, label, _conf, _box in left] == [LEFT_HAND_LABEL]
+    assert [label for _crop, label, _conf, _box, _lm in left] == [LEFT_HAND_LABEL]

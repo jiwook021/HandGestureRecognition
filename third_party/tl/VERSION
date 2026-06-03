@@ -1,0 +1,3 @@
+v1.1.0
+Source: https://github.com/TartanLlama/expected (tag v1.1.0)
+Single-header tl::expected, vendored for src/inference_cpp (tl::expected not installed system-wide).

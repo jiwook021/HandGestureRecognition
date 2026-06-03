@@ -128,7 +128,7 @@ class VideoAnnotator:
         located = locate_hands(frame_bgr, landmarker, hands=self._hands)
         if not located:
             return False
-        for crop_bgr, handedness, _confidence, crop_box in located:
+        for crop_bgr, handedness, _confidence, crop_box, _landmarks in located:
             if self._pose_session is not None:
                 keypoints_xy = run_pose_mirrored(
                     self._pose_session, crop_bgr, self._coord_dim, handedness

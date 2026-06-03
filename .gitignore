@@ -3,6 +3,12 @@ graphify-out/*
 models/*
 validation/*
 third_party/*
+!third_party/tl/
+!third_party/tl/**
+# C++ inference worker build artifacts (CMake out-of-source dirs + generated bench report)
+src/inference_cpp/build/
+src/inference_cpp/build-test/
+src/inference_cpp/tests/bench_report.json
 .pytest*
 .mypy_cache/*
 checkpoints/

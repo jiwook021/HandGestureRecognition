@@ -41,11 +41,17 @@ import zmq
 
 from src.contracts import (
     CONTROL_ENDPOINT,
+    WEBSOCKET_HOST,
+    WEBSOCKET_PORT,
     ControlCommand,
     decode_control_message,
     encode_control_message,
 )
-from src.inference.pose_providers import LIVE_PROVIDER_NAMES, PROVIDER_CNN
+from src.inference.pose_providers import (
+    LIVE_PROVIDER_NAMES,
+    PROVIDER_CNN,
+    PROVIDER_MEDIAPIPE,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -67,6 +73,14 @@ MODULE_INFER: str = "src.inference.infer_server"
 MODULE_HTTP_SERVER: str = "http.server"
 
 WORKER_PYTHON_ONNX: str = "python-onnx"
+# The C++ ONNX-Runtime worker (src/inference_cpp/) replaces the Python worker's compute path and
+# hosts the WebSocket itself. It SUBs the same crop endpoint, heartbeats stage "infer" on the same
+# control endpoint, and accepts the same logical flags, so it is supervised identically.
+WORKER_CPP_ONNX: str = "cpp-onnx"
+WORKER_CHOICES: tuple[str, ...] = (WORKER_PYTHON_ONNX, WORKER_CPP_ONNX)
+# Compiled C++ worker binary (Release build dir). Overridable via the OE_CPP_WORKER_BIN env var.
+CPP_WORKER_BINARY_RELATIVE: str = "src/inference_cpp/build/inference_cpp_worker_main"
+CPP_WORKER_BINARY_ENV: str = "OE_CPP_WORKER_BIN"
 WEB_ROOT_RELATIVE: str = "src/web"
 
 # Recognizer architecture selection. ``--arch`` picks which gesture recognizer the worker attaches:
@@ -186,8 +200,8 @@ class PipelineSupervisor:
         control_endpoint: str = CONTROL_ENDPOINT,
         python_executable: str = sys.executable,
     ) -> None:
-        if worker != WORKER_PYTHON_ONNX:
-            raise ValueError(f"unsupported worker {worker!r}; expected {WORKER_PYTHON_ONNX!r}")
+        if worker not in WORKER_CHOICES:
+            raise ValueError(f"worker must be one of {WORKER_CHOICES}, got {worker!r}")
         if arch not in ARCH_CHOICES:
             raise ValueError(f"arch must be one of {ARCH_CHOICES}, got {arch!r}")
         if hands not in HANDS_CHOICES:
@@ -240,7 +254,12 @@ class PipelineSupervisor:
         return argv
 
     def _localizer_argv(self) -> list[str]:
-        return [self._python, "-m", MODULE_LOCALIZE, "--hands", self._hands]
+        argv = [self._python, "-m", MODULE_LOCALIZE, "--hands", self._hands]
+        # Hybrid path: the C++ worker can't run MediaPipe, so when it is selected with the mediapipe
+        # provider the localizer forwards its already-computed MediaPipe landmarks on the crop wire.
+        if self._worker == WORKER_CPP_ONNX and self._pose_provider == PROVIDER_MEDIAPIPE:
+            argv.append("--emit-pose-landmarks")
+        return argv
 
     def _resolve_recognizer(self) -> tuple[str, str] | None:
         """Resolve the recognizer flag + onnx path from ``--arch`` and explicit overrides (pure).
@@ -258,46 +277,77 @@ class PipelineSupervisor:
             return "--gesture-onnx", DEFAULT_STATIC_GESTURE_ONNX
         return "--dynamic-onnx", DEFAULT_DYNAMIC_ONNX_BY_ARCH[self._arch]
 
-    def _worker_argv(self) -> list[str]:
-        if self._onnx_path is None:
-            raise ValueError("a worker --onnx path is required to launch the pose worker")
-        argv = [self._python, "-m", MODULE_INFER, "--onnx", self._onnx_path]
-        # --onnx is still required (the worker's cnn fallback path loads it); the live pose,
-        # however, comes from --pose-provider when it is mediapipe.
-        argv += ["--pose-provider", self._pose_provider]
+    def _common_worker_flags(self) -> list[str]:
+        """Logical worker flags shared by the Python and C++ workers (everything after ``--onnx``).
+
+        Both workers accept the identical flag names, so the only thing that differs between them is
+        the argv head (a ``python -m`` module vs. the compiled binary) and a few transport flags the
+        C++ worker needs explicitly (added in :meth:`_worker_argv`).
+        """
+        flags: list[str] = ["--pose-provider", self._pose_provider]
         if self._no_smoothing:
-            argv.append("--no-smoothing")
+            flags.append("--no-smoothing")
         if self._temporal:
-            argv.append("--temporal")
+            flags.append("--temporal")
         if self._seq_len is not None:
-            argv += ["--seq-len", str(self._seq_len)]
+            flags += ["--seq-len", str(self._seq_len)]
         if self._coord_dim is not None:
-            argv += ["--coord-dim", str(self._coord_dim)]
+            flags += ["--coord-dim", str(self._coord_dim)]
 
         recognizer = self._resolve_recognizer()
         if recognizer is not None:
             flag, path = recognizer
             if Path(path).is_file():
-                argv += [flag, path]
+                flags += [flag, path]
             else:
                 logger.warning(
                     "recognizer onnx %s missing for arch %s; running pose-only", path, self._arch
                 )
         if self._dynamic_seq_len is not None:
-            argv += ["--dynamic-seq-len", str(self._dynamic_seq_len)]
+            flags += ["--dynamic-seq-len", str(self._dynamic_seq_len)]
         # Learned two-hand interaction model is opt-in and existence-gated like the recognizer onnx:
         # only forwarded when the file is actually present, otherwise the worker keeps the
         # rule-based two-hand controller (its default).
         if self._two_hand_onnx_path is not None:
             if Path(self._two_hand_onnx_path).is_file():
-                argv += ["--two-hand-onnx", self._two_hand_onnx_path]
+                flags += ["--two-hand-onnx", self._two_hand_onnx_path]
             else:
                 logger.warning(
                     "two-hand onnx %s missing; running with the rule-based two-hand controller",
                     self._two_hand_onnx_path,
                 )
         if self._no_interaction:
-            argv.append("--no-interaction")
+            flags.append("--no-interaction")
+        return flags
+
+    def _cpp_worker_binary(self) -> str:
+        """Resolve the compiled C++ worker binary path (env override -> repo-relative default)."""
+        binary = os.environ.get(CPP_WORKER_BINARY_ENV, CPP_WORKER_BINARY_RELATIVE)
+        if not Path(binary).is_file():
+            raise FileNotFoundError(
+                f"C++ worker binary not found at {binary!r}. Build it first:\n"
+                "  cmake -S src/inference_cpp -B src/inference_cpp/build "
+                "-DCMAKE_BUILD_TYPE=Release -DOE_SANITIZE=OFF -DBUILD_TESTING=OFF\n"
+                "  cmake --build src/inference_cpp/build -j\n"
+                f"or set {CPP_WORKER_BINARY_ENV} to its location."
+            )
+        return binary
+
+    def _worker_argv(self) -> list[str]:
+        if self._onnx_path is None:
+            raise ValueError("a worker --onnx path is required to launch the pose worker")
+        # --onnx is still required (the worker's cnn fallback path loads it); the live pose,
+        # however, comes from --pose-provider when it is mediapipe.
+        if self._worker == WORKER_CPP_ONNX:
+            # The C++ worker hosts its own WebSocket and heartbeats the orchestrator, so it needs
+            # the bind host/port and the (possibly non-default) control endpoint passed explicitly.
+            argv = [self._cpp_worker_binary(), "--onnx", self._onnx_path]
+            argv += self._common_worker_flags()
+            argv += ["--control-endpoint", self._control_endpoint]
+            argv += ["--ws-host", WEBSOCKET_HOST, "--ws-port", str(WEBSOCKET_PORT)]
+            return argv
+        argv = [self._python, "-m", MODULE_INFER, "--onnx", self._onnx_path]
+        argv += self._common_worker_flags()
         return argv
 
     def _web_argv(self) -> list[str]:
@@ -624,7 +674,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--worker",
-        choices=[WORKER_PYTHON_ONNX],
+        choices=list(WORKER_CHOICES),
         default=WORKER_PYTHON_ONNX,
         help="pose-worker implementation to launch",
     )

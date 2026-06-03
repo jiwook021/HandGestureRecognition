@@ -516,7 +516,7 @@ def main(argv: list[str] | None = None) -> int:
 
     annotated = np.ascontiguousarray(frame_bgr.copy(), dtype=np.uint8)
     try:
-        for crop_bgr, handedness, confidence, crop_box in located:
+        for crop_bgr, handedness, confidence, crop_box, _landmarks in located:
             logger.info("detected %s hand (confidence %.3f)", handedness, confidence)
             if pose_session is not None:
                 keypoints_xy = run_pose_mirrored(

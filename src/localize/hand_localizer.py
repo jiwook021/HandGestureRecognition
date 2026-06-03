@@ -84,6 +84,10 @@ CONFIDENCE_STRUCT_FORMAT: str = "!d"  # big-endian IEEE-754 double
 # crop_box (left, top, right, bottom) + frame_width + frame_height, all big-endian int32.
 GEOMETRY_STRUCT_FORMAT: str = "!6i"
 CROP_MESSAGE_PART_COUNT: int = 5
+# OPTIONAL 6th part (emitted under --emit-pose-landmarks for the cpp-onnx + mediapipe hybrid path):
+# this hand's MediaPipe pose forwarded as crop-relative 21*2 (x,y interleaved) big-endian float32.
+POSE_LANDMARK_STRUCT_FORMAT: str = "!42f"  # 21 keypoints * 2 coords
+CROP_MESSAGE_PART_COUNT_WITH_POSE: int = 6
 
 # MediaPipe raw handedness labels (``category_name``). MediaPipe classifies handedness assuming a
 # selfie-mirrored image; we forward whichever label it emits as-is and never auto-flip the input.
@@ -183,6 +187,7 @@ def encode_crop_message(
     crop_box: tuple[int, int, int, int],
     frame_width: int,
     frame_height: int,
+    pose_landmarks: list[float] | None = None,
 ) -> list[bytes]:
     """Encode a hand crop plus its metadata into a multipart ZMQ message.
 
@@ -208,7 +213,11 @@ def encode_crop_message(
         GEOMETRY_STRUCT_FORMAT, left, top, right, bottom, frame_width, frame_height
     )
     handedness_bytes = handedness.encode("utf-8")
-    return [timestamp_bytes, confidence_bytes, geometry_bytes, handedness_bytes, crop_bytes]
+    parts = [timestamp_bytes, confidence_bytes, geometry_bytes, handedness_bytes, crop_bytes]
+    if pose_landmarks is not None:
+        # OPTIONAL 6th part: crop-relative 21*2 (x,y) MediaPipe landmarks as big-endian float32.
+        parts.append(struct.pack(POSE_LANDMARK_STRUCT_FORMAT, *pose_landmarks))
+    return parts
 
 
 def decode_crop_message(
@@ -227,11 +236,15 @@ def decode_crop_message(
         ValueError: if the message does not have exactly :data:`CROP_MESSAGE_PART_COUNT` parts or
             the packed numeric fields are malformed.
     """
-    if len(parts) != CROP_MESSAGE_PART_COUNT:
+    if len(parts) not in (CROP_MESSAGE_PART_COUNT, CROP_MESSAGE_PART_COUNT_WITH_POSE):
         raise ValueError(
             f"crop message must have {CROP_MESSAGE_PART_COUNT} parts, got {len(parts)}"
         )
-    timestamp_bytes, confidence_bytes, geometry_bytes, handedness_bytes, crop_bytes = parts
+    # The OPTIONAL 6th part (pose landmarks) is consumed only by the C++ worker; Python ignores it
+    # and keeps the stable 7-tuple return that the Python worker + tests rely on.
+    timestamp_bytes, confidence_bytes, geometry_bytes, handedness_bytes, crop_bytes = parts[
+        :CROP_MESSAGE_PART_COUNT
+    ]
     try:
         (timestamp,) = struct.unpack(TIMESTAMP_STRUCT_FORMAT, timestamp_bytes)
         (confidence,) = struct.unpack(CONFIDENCE_STRUCT_FORMAT, confidence_bytes)
@@ -292,7 +305,33 @@ def build_image_landmarker(model_path: str = DEFAULT_LANDMARKER_MODEL_PATH) -> o
     return HandLandmarker.create_from_options(_make_landmarker_options(model_path))
 
 
-CropResult = tuple["npt.NDArray[np.uint8]", str, float, tuple[int, int, int, int]]
+# (crop_bgr, handedness, confidence, crop_box, pose_landmarks_crop_relative). The 5th element is
+# this hand's MediaPipe landmarks converted to CROP-RELATIVE [0,1] flat (x0,y0,...,x20,y20), so the
+# C++ worker can use them as the pose directly. It is always computed; whether it is actually put
+# on the wire is gated by the localizer's --emit-pose-landmarks flag.
+CropResult = tuple["npt.NDArray[np.uint8]", str, float, tuple[int, int, int, int], list[float]]
+
+
+def _landmarks_to_crop_relative(
+    normalized: list[tuple[float, float]],
+    crop_box: tuple[int, int, int, int],
+    image_width: int,
+    image_height: int,
+) -> list[float]:
+    """Map full-frame normalized [0,1] landmarks to CROP-RELATIVE [0,1], flattened (x,y).
+
+    The crop box was derived from these same landmarks via ``square_and_pad``, so the mapping is
+    the exact inverse of the crop: ``cx = (fx*W - left)/(right-left)``,
+    ``cy = (fy*H - top)/(bottom-top)``.
+    """
+    left, top, right, bottom = crop_box
+    crop_width = max(right - left, 1)
+    crop_height = max(bottom - top, 1)
+    flat: list[float] = []
+    for full_x, full_y in normalized:
+        flat.append((full_x * image_width - left) / crop_width)
+        flat.append((full_y * image_height - top) / crop_height)
+    return flat
 
 
 def locate_hands(
@@ -371,7 +410,10 @@ def _select_crops_from_detection(
         crop = _crop_and_resize(frame_bgr, crop_box, crop_size)
         if crop is None:
             continue  # degenerate crop for this hand — skip it, keep scanning the rest
-        crops.append((crop, label, float(category.score), crop_box))
+        pose_landmarks = _landmarks_to_crop_relative(
+            normalized, crop_box, image_width, image_height
+        )
+        crops.append((crop, label, float(category.score), crop_box, pose_landmarks))
     return crops
 
 
@@ -403,7 +445,7 @@ def locate_and_crop(
     )
     if located is None:
         return None
-    crop_bgr, handedness, confidence, _crop_box = located
+    crop_bgr, handedness, confidence, _crop_box, _landmarks = located
     return crop_bgr, handedness, confidence
 
 
@@ -466,6 +508,7 @@ class HandLocalizer:
         crop_endpoint: str = CROP_PUB_ENDPOINT,
         control_endpoint: str = CONTROL_ENDPOINT,
         enable_control: bool = True,
+        emit_pose_landmarks: bool = False,
     ) -> None:
         if not JPEG_QUALITY_MIN <= jpeg_quality <= JPEG_QUALITY_MAX:
             raise ValueError(
@@ -480,6 +523,7 @@ class HandLocalizer:
         self._jpeg_quality = jpeg_quality
         self._crop_size = crop_size
         self._flip_input = flip_input
+        self._emit_pose_landmarks = emit_pose_landmarks
         self._hand_filter = hands.lower()
         self._landmarker_model_path = landmarker_model_path
         self._capture_endpoint = capture_endpoint
@@ -587,7 +631,7 @@ class HandLocalizer:
         # crop message is published per detected hand using that hand's REAL MediaPipe handedness;
         # each carries its source-frame crop_box + the frame size so the front-end / worker can map
         # the hand back to its real frame location.
-        for crop_bgr, handedness, confidence, crop_box in locate_hands(
+        for crop_bgr, handedness, confidence, crop_box, pose_landmarks in locate_hands(
             frame_bgr, landmarker, hands=self._hand_filter, crop_size=self._crop_size
         ):
             crop_bytes = self._encode_crop(crop_bgr)
@@ -601,6 +645,7 @@ class HandLocalizer:
                 crop_box,
                 int(frame_width),
                 int(frame_height),
+                pose_landmarks,
             )
 
     def _encode_crop(self, crop_bgr: npt.NDArray[np.uint8]) -> bytes | None:
@@ -621,12 +666,14 @@ class HandLocalizer:
         crop_box: tuple[int, int, int, int],
         frame_width: int,
         frame_height: int,
+        pose_landmarks: list[float] | None = None,
     ) -> None:
         """Publish one encoded crop with its metadata (handedness + frame geometry) on PUB.
 
         The crop_box (source-frame position) and frame size travel with each crop so the web
         front-end can place hands at their real locations and the worker can compute
-        frame-space interactions.
+        frame-space interactions. ``pose_landmarks`` (crop-relative MediaPipe pose) is forwarded as
+        the optional 6th part ONLY when this localizer was started with ``--emit-pose-landmarks``.
         """
         socket = self._pub_socket
         if socket is None:
@@ -639,6 +686,7 @@ class HandLocalizer:
             crop_box,
             frame_width,
             frame_height,
+            pose_landmarks if self._emit_pose_landmarks else None,
         )
         try:
             socket.send_multipart(message, flags=zmq.DONTWAIT)
@@ -775,6 +823,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="disable the orchestrator heartbeat client",
     )
+    parser.add_argument(
+        "--emit-pose-landmarks",
+        action="store_true",
+        help=(
+            "forward each hand's MediaPipe pose landmarks as an optional 6th crop-message part "
+            "(crop-relative 21x2 float32); used by the C++ worker's --pose-provider mediapipe path"
+        ),
+    )
     return parser.parse_args(argv)
 
 
@@ -792,6 +848,7 @@ def main(argv: list[str] | None = None) -> int:
         hands=args.hands,
         landmarker_model_path=args.landmarker_model,
         enable_control=not args.no_control,
+        emit_pose_landmarks=args.emit_pose_landmarks,
     )
 
     def _handle_signal(signum: int, _frame: FrameType | None) -> None:
